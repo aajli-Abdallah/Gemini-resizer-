@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gemini Layout Control</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>Gemini Layout Control</h1>
+    <span class="version">v2.0.1</span>
+  </header>
+
+  <main>
+    <label class="row">
+      <span>Enable extension</span>
+      <input type="checkbox" id="enabled" />
+    </label>
+
+    <label class="row">
+      <span>Full-width tables (no edge cuts)</span>
+      <input type="checkbox" id="fullTables" />
+    </label>
+
+    <label class="row">
+      <span>Full-width text (no edge cuts)</span>
+      <input type="checkbox" id="fullText" />
+    </label>
+
+    <div class="row column">
+      <div class="row">
+        <span>Chat column width</span>
+        <span id="maxWidthValue">100%</span>
+      </div>
+      <input type="range" id="maxWidth" min="50" max="100" step="5" />
+    </div>
+  </main>
+
+  <footer>
+    Fixes apply instantly on gemini.google.com — reload the tab if a page was open before installing.
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

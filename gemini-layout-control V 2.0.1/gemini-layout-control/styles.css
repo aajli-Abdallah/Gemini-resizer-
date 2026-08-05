@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Gemini Layout Control — layout overrides
+   Everything below is scoped under html.glc-* classes toggled by content.js
+   so the extension can be turned on/off instantly from the popup without a
+   page reload. Selectors are intentionally broad (attribute/class-fragment
+   matching) because Google ships obfuscated/rotating class names for Gemini,
+   so no single selector list stays valid for long — redundancy here is the
+   point, not an accident.
+   ========================================================================== */
+
+:root {
+  --glc-max-width: 100%;
+}
+
+/* -----------------------------------------------------------------------
+   1) Widen the main conversation column itself.
+   ----------------------------------------------------------------------- */
+html.glc-enabled .conversation-container,
+html.glc-enabled [class*="conversation-container"],
+html.glc-enabled chat-window,
+html.glc-enabled chat-window-content,
+html.glc-enabled infinite-scroller,
+html.glc-enabled main,
+html.glc-enabled [class*="chat-history"] {
+  max-width: var(--glc-max-width) !important;
+}
+
+/* -----------------------------------------------------------------------
+   2) Full-width TEXT — kill truncation, clipping and forced ellipsis on
+      response text so nothing gets cut off at the edge of its container.
+   ----------------------------------------------------------------------- */
+html.glc-text response-content,
+html.glc-text response-container,
+html.glc-text message-content,
+html.glc-text .markdown,
+html.glc-text .markdown-main-panel,
+html.glc-text [class*="markdown"],
+html.glc-text [class*="model-response"],
+html.glc-text response-element,
+html.glc-text response-container * :not(table):not(td):not(th) {
+  max-width: none !important;
+  width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  word-break: break-word !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+  -webkit-line-clamp: unset !important;
+  display: revert !important;
+}
+
+/* Code blocks: keep scrollable (so long lines don't force page-wide
+   overflow) but never height/edge-clip the block itself. */
+html.glc-text pre,
+html.glc-text code {
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  white-space: pre !important;
+  text-overflow: unset !important;
+}
+
+/* -----------------------------------------------------------------------
+   3) Full-width TABLES — no cut edges. Tables get to be as wide as their
+      content needs; if that's wider than the chat column, the immediate
+      wrapper scrolls horizontally instead of clipping the table.
+   ----------------------------------------------------------------------- */
+html.glc-tables table {
+  width: 100% !important;
+  max-width: none !important;
+  table-layout: auto !important;
+  overflow: visible !important;
+  border-collapse: collapse !important;
+  display: table !important;
+}
+
+html.glc-tables td,
+html.glc-tables th {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+  max-width: none !important;
+  word-break: break-word !important;
+}
+
+/* Any wrapper that directly contains a table (Gemini often wraps tables in
+   a div with overflow:hidden + fixed max-width — that's the #1 cause of
+   "cut off at the edge" tables). Force it to scroll, not clip. */
+html.glc-tables div:has(> table),
+html.glc-tables [class*="table-block"],
+html.glc-tables [class*="table-container"],
+html.glc-tables [class*="table-wrapper"] {
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  clip-path: none !important;
+  mask-image: none !important;
+}
+
+/* Some Gemini table wrappers fade the right edge with a gradient overlay
+   to hint "more content →" — that visual cue reads as a cut-off edge.
+   Hide it once we've made the table fully scrollable/full-width. */
+html.glc-tables [class*="fade"],
+html.glc-tables [class*="scrim"],
+html.glc-tables [class*="gradient-overlay"] {
+  display: none !important;
+}
