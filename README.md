@@ -32,7 +32,7 @@ Gives you full control over the layout of Google Gemini's chat interface, focuse
 ## Files
 
 ```
-gemini-layout-control/
+.
 ├─ manifest.json      Manifest V3 config
 ├─ content.js          Applies settings + defends against re-render clipping
 ├─ styles.css          The actual full-width table/text CSS
